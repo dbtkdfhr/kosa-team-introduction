@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang = "ko">
+<head>
+  <meta charset = "utf-8">
+  <meta content = "width=device-width, initial-scale=1" name = "viewport">
+  <title>3조 | Netflix Team Intro</title>
+  <link href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel = "stylesheet">
+  <link href = "styles.css" rel = "stylesheet">
+</head>
+<body class = "landscape-phone-body">
+<audio id = "introSound" preload = "auto">
+  <source src = "../../assets/netflix-intro.mp3" type = "audio/mpeg">
+</audio>
+
+<div class = "landscape-stage">
+  <section aria-label = "가로형 넷플릭스 앱 화면" class = "landscape-phone">
+    <div class = "landscape-screen">
+      <nav class = "navbar navbar-expand-lg navbar-dark fixed-top netflix-nav">
+        <div class = "container">
+          <a class = "navbar-brand fw-bold" href = "main.html">3조</a>
+          <button aria-controls = "mainNav" aria-expanded = "false" aria-label = "메뉴 열기"
+                  class = "navbar-toggler"
+                  data-bs-target = "#mainNav" data-bs-toggle = "collapse" type = "button">
+            <span class = "navbar-toggler-icon"></span>
+          </button>
+          <div class = "collapse navbar-collapse" id = "mainNav">
+            <ul class = "navbar-nav ms-auto">
+              <li class = "nav-item"><a class = "nav-link" href = "#team">Team</a></li>
+              <li class = "nav-item"><a class = "nav-link" href = "#location">Location</a></li>
+              <li class = "nav-item"><a class = "nav-link" href = "#playlist">Playlist</a></li>
+              <li class = "nav-item"><a class = "nav-link" href = "#video">Video</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <button class = "intro-sound-btn" id = "introSoundBtn" type = "button">인트로 사운드 재생</button>
+
+      <header class = "hero-section">
+        <div class = "hero-gif-bg" aria-hidden = "true"></div>
+        <div class = "hero-overlay"></div>
+        <div class = "container hero-content">
+          <p class = "text-uppercase brand-accent fw-bold mb-2">Second Team Original</p>
+          <h1 class = "display-3 fw-bold">3조 소개 페이지</h1>
+          <p class = "lead col-lg-7">HTML, CSS, JavaScript와 Bootstrap5로 만든 넷플릭스 테마 팀 소개 웹페이지입니다.</p>
+          <div class = "d-flex flex-wrap gap-2 mt-4">
+            <a class = "btn btn-outline-light btn-lg" href = "#location">강의장 위치</a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class = "section-block" id = "team">
+          <div class = "container">
+            <div class = "row align-items-center g-4">
+              <div class = "col-lg-6">
+                <span class = "badge brand-badge mb-3">Team Profile</span>
+                <h2 class = "fw-bold">함께 만들고, 빠르게 배우는 3조</h2>
+                <p class = "text-secondary mb-0">이 페이지는 팀의 목표, 팀원 소개, 개인 상세 페이지, 그리고 HTML 필수 API 실습
+                                                 기능을 한 번에
+                                                 담은 반응형 웹 템플릿입니다.</p>
+              </div>
+              <div class = "col-lg-6">
+                <div class = "row g-3">
+                  <div class = "col-6">
+                    <div class = "stat-box">
+                      <strong>4</strong>
+                      <span>Team Members</span>
+                    </div>
+                  </div>
+                  <div class = "col-6">
+                    <div class = "stat-box">
+                      <strong>5</strong>
+                      <span>HTML Features</span>
+                    </div>
+                  </div>
+                  <div class = "col-6">
+                    <div class = "stat-box">
+                      <strong>100%</strong>
+                      <span>Responsive</span>
+                    </div>
+                  </div>
+                  <div class = "col-6">
+                    <div class = "stat-box">
+                      <strong>JS</strong>
+                      <span>Interactive</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class = "section-block api-section" id = "location">
+          <div class = "container">
+            <span class = "badge brand-badge mb-3">Geolocation API · Kakao Map</span>
+            <h2 class = "fw-bold mb-4">우리 강의장 위치</h2>
+
+            <div class = "row g-4 align-items-stretch">
+              <div class = "col-lg-5">
+                <div class = "feature-panel h-100">
+                  <h3>서울 송파구 가락동 78</h3>
+                  <p class = "text-secondary">카카오맵에 강의장 위치를 표시하고, 현재 위치 권한을 허용하면 내 위치와 강의장 사이의 거리를
+                                              계산합니다.</p>
+                  <div class = "d-flex flex-wrap gap-2">
+                    <button class = "btn brand-btn" id = "locationBtn">내 위치와 비교</button>
+                    <a class = "btn btn-outline-light"
+                       href = "https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EA%B0%80%EB%9D%BD%EB%8F%99%2078"
+                       rel = "noreferrer" target = "_blank">카카오맵 열기</a>
+                  </div>
+                  <div class = "result-box mt-3" id = "locationResult">강의장 위치를 확인할 준비가 되었습니다.</div>
+                  <p class = "api-note mt-3 mb-0">실제 지도 표시를 위해 `script.js`의 Kakao JavaScript 키를 입력해
+                                                  주세요.</p>
+                </div>
+              </div>
+              <div class = "col-lg-7">
+                <div class = "map-shell h-100">
+                  <div class = "kakao-map" id = "kakaoMap">
+                    <div class = "map-fallback">
+                      <strong>Kakao Map</strong>
+                      <span>JavaScript 키를 입력하면 지도가 표시됩니다.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class = "section-block" id = "playlist">
+          <div class = "container">
+            <span
+              class = "badge brand-badge mb-3">Drag and Drop API · Web Storage API · HTML Audio</span>
+            <h2 class = "fw-bold mb-4">배경음악 플레이리스트</h2>
+
+            <div class = "row g-4">
+              <div class = "col-lg-8">
+                <div class = "feature-panel h-100">
+                  <div class = "d-flex flex-column flex-md-row justify-content-between gap-3">
+                    <div>
+                      <h3>재생 순서 편집</h3>
+                      <p class = "text-secondary mb-0">미리 지정된 음악 몇 곡의 순서만 드래그로 바꿀 수 있습니다. 변경된 순서는
+                                                       localStorage에 저장됩니다.</p>
+                    </div>
+                    <span class = "saved-badge" id = "playlistStatus">저장 대기</span>
+                  </div>
+                  <div class = "drop-zone playlist-drop mt-3" id = "playlistDropZone">아래 곡을 드래그해 순서를
+                                                                                      바꾸세요
+                  </div>
+                  <ul class = "playlist-items mt-3" id = "playlistItems"></ul>
+                  <button class = "btn btn-outline-light btn-sm mt-3" id = "resetPlaylistBtn">기본 순서로
+                                                                                              되돌리기
+                  </button>
+                  <audio class = "w-100 mt-3" controls id = "audioPlayer">
+                    사용 중인 브라우저가 audio 태그를 지원하지 않습니다.
+                  </audio>
+                </div>
+              </div>
+              <div class = "col-lg-4">
+                <div class = "feature-panel h-100">
+                  <h3>Playlist Rules</h3>
+                  <p class = "text-secondary mb-0">음악 항목은 코드에서 미리 지정된 목록만 사용합니다. 사용자는 곡을 추가하거나 삭제하지
+                                                   않고, 재생
+                                                   순서만 편집합니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class = "section-block api-section" id = "video">
+          <div class = "container">
+            <span class = "badge brand-badge mb-3">HTML Video</span>
+            <h2 class = "fw-bold mb-4">우리 조 소개 영상</h2>
+
+            <div class = "row justify-content-center">
+              <div class = "col-lg-10">
+                <div class = "video-frame">
+                  <video class = "intro-video" controls id = "introVideo" preload = "metadata" playsinline
+                         poster = "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=90">
+                    <source src = "../../assets/introduce.mp4" type = "video/mp4">
+                    사용 중인 브라우저가 video 태그를 지원하지 않습니다.
+                  </video>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class = "py-4 border-top border-dark">
+        <div
+          class = "container d-flex flex-column flex-md-row justify-content-between gap-2 text-secondary">
+          <span>3조 Netflix Team Intro</span>
+          <span>HTML · CSS · JavaScript · Bootstrap5</span>
+        </div>
+      </footer>
+    </div>
+
+    <div aria-hidden = "true" class = "landscape-home-bar"></div>
+  </section>
+</div>
+
+<script
+  src = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src = "script.js"></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang = "ko">
+<head>
+  <meta charset = "UTF-8">
+  <meta content = "width=device-width, initial-scale=1.0" name = "viewport">
+  <title>Netflix Profile Select</title>
+
+  <style>
+    @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #d8dbe5;
+      color: #fff;
+      font-family: "Pretendard Variable", Pretendard, Arial, sans-serif;
+    }
+
+    .landscape-phone {
+      width: min(1060px, calc(100vw - 32px));
+      height: min(596px, calc(100dvh - 32px));
+      min-height: 0;
+      position: relative;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      overflow: hidden;
+      border: 12px solid #151515;
+      border-radius: 38px;
+      background: #050505;
+      box-shadow: 0 28px 70px rgba(10, 18, 36, 0.36);
+    }
+
+    .landscape-phone::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      z-index: 4;
+      width: 5px;
+      height: 72px;
+      border-radius: 999px;
+      background: #050505;
+      transform: translateY(-50%);
+    }
+
+    .status-rail {
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      color: rgba(255, 255, 255, 0.86);
+      background: #070707;
+      font-size: 11px;
+      font-weight: 800;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .status-rail strong {
+      color: #00d2a8;
+      font-size: 14px;
+    }
+
+    .home-bar {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      z-index: 4;
+      width: 5px;
+      height: 92px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      transform: translateY(-50%);
+    }
+
+    .profile-screen {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 78% 18%, rgba(0, 210, 168, 0.18), transparent 28%),
+      linear-gradient(135deg, #141414 0%, #070707 100%);
+      padding: 34px 58px 34px 38px;
+    }
+
+    .profile-wrapper {
+      width: 100%;
+      text-align: center;
+    }
+
+    .netflix-mark {
+      color: #00d2a8;
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .profile-title {
+      font-size: clamp(1.7rem, 4vw, 3.1rem);
+      font-weight: 500;
+      margin-bottom: 38px;
+    }
+
+    .profiles {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(92px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .profile-item {
+      display: grid;
+      justify-items: center;
+      gap: 11px;
+      color: #8f8f8f;
+      text-decoration: none;
+      transition: transform 180ms ease, color 180ms ease;
+    }
+
+    .profile-item:hover,
+    .profile-item:focus-visible {
+      color: #fff;
+      transform: translateY(-6px);
+      outline: 0;
+    }
+
+    .profile-avatar {
+      width: clamp(82px, 11vw, 128px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 3px solid transparent;
+      border-radius: 9px;
+      background: #222;
+      font-size: 2.8rem;
+      transition: border-color 180ms ease;
+    }
+
+    .profile-item:hover .profile-avatar,
+    .profile-item:focus-visible .profile-avatar {
+      border-color: #fff;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .team-avatar {
+      color: #001f19;
+      background: #00d2a8;
+      font-weight: 900;
+    }
+
+    .profile-name {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .manage-btn {
+      margin-top: 36px;
+      padding: 0.72rem 1.7rem;
+      border: 1px solid #666;
+      background: none;
+      color: #999;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+
+    .manage-btn:hover {
+      border-color: #fff;
+      color: #fff;
+    }
+
+    @media (max-width: 760px) {
+      .landscape-phone {
+        width: calc(100vw - 16px);
+        height: min(560px, calc(100dvh - 16px));
+        grid-template-columns: 42px 1fr;
+        border-width: 8px;
+        border-radius: 28px;
+      }
+
+      .profile-screen {
+        padding: 24px 46px 24px 24px;
+      }
+
+      .profiles {
+        grid-template-columns: repeat(5, minmax(66px, 1fr));
+        gap: 12px;
+      }
+
+      .profile-title {
+        margin-bottom: 24px;
+      }
+
+      .profile-name {
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<section aria-label = "가로형 넷플릭스 프로필 선택 화면" class = "landscape-phone">
+  <aside class = "status-rail">
+  </aside>
+
+  <main class = "profile-screen">
+    <div class = "profile-wrapper">
+      <p class = "netflix-mark">Second Team Original</p>
+      <h1 class = "profile-title">넷플릭스를 시청할 프로필을 선택하세요.</h1>
+
+      <div class = "profiles">
+        <a class = "profile-item" href = "./index.html">
+          <span class = "profile-avatar team-avatar">3</span>
+          <span class = "profile-name">3조</span>
+        </a>
+
+        <a class = "profile-item" href = "https://heejinkong.github.io/">
+          <span class = "profile-avatar">
+            <img alt = "공희진 프로필" src = "https://github.com/heejinkong.png">
+          </span>
+          <span class = "profile-name">공희진</span>
+        </a>
+
+        <a class = "profile-item" href = "https://kosa-private-introduce.vercel.app">
+          <span class = "profile-avatar">
+            <img alt = "유상록 프로필" src = "https://github.com/dbtkdfhr.png">
+          </span>
+          <span class = "profile-name">유상록</span>
+        </a>
+
+        <a class = "profile-item" href = "https://gugukorn.github.io/">
+          <span class = "profile-avatar">
+            <img alt = "이재우 프로필" src = "https://github.com/gugukorn.png">
+          </span>
+          <span class = "profile-name">이재우</span>
+        </a>
+
+        <a class = "profile-item" href = "https://jhj2075.github.io/portfolio/">
+          <span class = "profile-avatar">
+            <img alt = "전형준 프로필" src = "https://github.com/jhj2075.png">
+          </span>
+          <span class = "profile-name">전형준</span>
+        </a>
+      </div>
+
+      <button class = "manage-btn" type = "button">프로필 관리</button>
+    </div>
+  </main>
+</section>
+</body>
+</html>

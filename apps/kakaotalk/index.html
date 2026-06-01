@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>우리 팀 오픈채팅방</title>
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+<audio id="introSound" preload="auto">
+  <source src="../../assets/netflix-intro.mp3" type="audio/mpeg">
+</audio>
+<button class="sound-fallback" id="introSoundBtn" type="button">입장 사운드 재생</button>
+
+<div class="phone-wrap" id="app">
+
+  <!-- 헤더 -->
+  <div class="chat-header">
+    <div class="header-back">‹</div>
+    <div class="header-info">
+      <div class="header-name">
+        💬 3조 오픈채팅방 <span class="member-count">5</span>
+      </div>
+    </div>
+    <div class="header-icons">
+      <span>🔍</span>
+      <span>☰</span>
+    </div>
+  </div>
+
+  <!-- 채팅 바디 -->
+  <div class="chat-body" id="chatBody">
+
+    <!-- 공지사항 -->
+    <div class="notice-banner">
+      <span class="notice-icon">📌</span>
+      <span><b>공지</b> 3조 팀 소개, 위치, BGM, 소개 영상을 채팅방에서 확인하세요.</span>
+    </div>
+
+    <!-- 날짜 구분 -->
+    <div class="date-divider"><span>2026년 5월 29일 금요일</span></div>
+
+    <!-- 시스템 메시지 -->
+    <div class="system-msg">공희진님이 입장했습니다.</div>
+    <div class="system-msg">유상록님이 입장했습니다.</div>
+    <div class="system-msg">이재우님이 입장했습니다.</div>
+    <div class="system-msg">전형준님이 입장했습니다.</div>
+
+  </div>
+
+  <!-- 입력바 -->
+  <div class="chat-input-bar">
+    <span class="input-icon">+</span>
+    <input class="input-field" id="inputField" placeholder="메시지 입력"/>
+    <button class="send-btn" id="sendBtn">
+      <svg viewBox="0 0 24 24">
+        <path d="M2 21l21-9L2 3v7l15 2-15 2z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 탭바 -->
+  <div class="tab-bar">
+    <div class="tab-item"><span>💬</span>채팅</div>
+    <div class="tab-item active"><span>👥</span>오픈채팅</div>
+    <div class="tab-item"><span>🔔</span>알림</div>
+    <div class="tab-item"><span>⚙️</span>설정</div>
+  </div>
+
+  <!-- 프로필 모달 -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="profile-modal">
+      <div class="modal-handle"></div>
+      <button class="close-modal" id="closeModal">✕</button>
+      <div class="profile-top">
+        <div class="profile-avatar-big" id="modalAvatar"></div>
+        <div>
+          <div class="profile-name-big" id="modalName"></div>
+          <div class="profile-role" id="modalRole"></div>
+        </div>
+      </div>
+      <div class="profile-desc" id="modalDesc"></div>
+      <div class="profile-tags" id="modalTags"></div>
+      <div class="profile-btns">
+        <button class="profile-btn primary" id="portfolioBtn">💬 1:1 채팅 가기</button>
+        <button class="profile-btn secondary" id="closeModal2">닫기</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <title>3조 Phone OS</title>
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<main class="stage">
+  <section class="phone" aria-label="3조 앱 홈 화면">
+    <div class="status-bar">
+      <div class="status-left">
+        <span>KT</span>
+        <strong>2:48</strong>
+        <span class="talk-dot">TALK</span>
+      </div>
+      <div class="status-right">
+        <span>🔕</span>
+        <span>5G</span>
+        <span>▮▮▮</span>
+        <strong class="battery">67</strong>
+      </div>
+    </div>
+
+    <section class="home-screen">
+      <div class="app-grid" id="appGrid" aria-label="앱 목록"></div>
+
+      <div class="page-indicator">
+        <span></span>
+        <span class="home-icon">⌂</span>
+        <span class="active"></span>
+      </div>
+    </section>
+
+    <nav class="dock">
+      <button class="dock-app phone-app" type="button" aria-label="전화">☎</button>
+      <button class="dock-app message-app" type="button" aria-label="메시지">💬</button>
+      <button class="dock-app browser-app" type="button" aria-label="브라우저">🪐</button>
+      <button class="dock-app camera-app" type="button" aria-label="카메라">📷</button>
+    </nav>
+
+    <div class="nav-bar">
+      <span>|||</span>
+      <span>▢</span>
+      <span>‹</span>
+    </div>
+
+    <button class="reset-layout" id="resetLayoutBtn" type="button">앱 위치 초기화</button>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
